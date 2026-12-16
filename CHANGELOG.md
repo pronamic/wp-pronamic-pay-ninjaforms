@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-16
+
 ### Changed
 
 - Raised the minimum required PHP version from 7.4 to 8.3 and the minimum required WordPress version from 4.7 to 6.8.
@@ -18,6 +20,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Registered the issuer field options callback with `add_filter()` instead of `add_action()`, because Ninja Forms applies `ninja_forms_render_options_{$type}` as a filter.
 - Replaced the shared `pronamic/actions` workflows with a local CI workflow.
 - Updated the WordPress development environment (`@wordpress/env`) to `^12.2.0` and `@wordpress/scripts` to `^37.2.0`.
+
+Full set of changes: [`3.3.6...3.4.0`][3.4.0]
+
+[3.4.0]: https://github.com/pronamic/wp-pronamic-pay-ninjaforms/compare/v3.3.6...v3.4.0
 
 ## [3.3.6] - 2026-12-16
 
@@ -214,7 +220,7 @@ Full set of changes: [`3.1.1...3.2.0`][3.2.0]
 ## 1.0.0 - 2018-05-16
 - First release.
 
-[unreleased]: https://github.com/pronamic/wp-pronamic-pay-ninjaforms/compare/v3.3.6...HEAD
+[unreleased]: https://github.com/pronamic/wp-pronamic-pay-ninjaforms/compare/v3.4.0...HEAD
 [3.1.1]: https://github.com/pronamic/wp-pronamic-pay-ninjaforms/compare/3.1.0...3.1.1
 [3.1.0]: https://github.com/pronamic/wp-pronamic-pay-ninjaforms/compare/3.0.1...3.1.0
 [3.0.1]: https://github.com/pronamic/wp-pronamic-pay-ninjaforms/compare/3.0.0...3.0.1

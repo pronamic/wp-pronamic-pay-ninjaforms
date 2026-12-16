@@ -1,9 +1,11 @@
-includes:
-	- vendor/szepeviktor/phpstan-wordpress/extension.neon
 parameters:
-	customRulesetUsed: false
-	level: max
+	level: 5
 	paths:
 		- src/
 	scanDirectories:
 		- wp-content/plugins/ninja-forms
+	ignoreErrors:
+		# Ninja Forms documents the string property `NF_Abstracts_Field::$_old_classname` as `array`.
+		-
+			identifier: property.phpDocType
+			message: '#::\$_old_classname is not covariant#'

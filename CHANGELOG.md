@@ -1,11 +1,23 @@
-# Change Log
+# Changelog
 
 All notable changes to this project will be documented in this file.
 
-This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a CHANGELOG](http://keepachangelog.com/).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased][unreleased]
--
+## [Unreleased]
+
+### Changed
+
+- Raised the minimum required PHP version from 7.4 to 8.3 and the minimum required WordPress version from 4.7 to 6.8.
+- Without a currency setting, the currency now falls back to `USD`, the Ninja Forms default.
+
+### Development
+
+- Switched from WPackagist to [WP Packages](https://wp-packages.org/) and updated Ninja Forms (development dependency) to 3.16.
+- Updated PHPStan to version 2 and the coding standards and development dependencies, and added Rector, a `.distignore` file and a `composer build` script.
+- Registered the issuer field options callback with `add_filter()` instead of `add_action()`, because Ninja Forms applies `ninja_forms_render_options_{$type}` as a filter.
+- Replaced the shared `pronamic/actions` workflows with a local CI workflow.
+- Updated the WordPress development environment (`@wordpress/env`) to `^12.2.0` and `@wordpress/scripts` to `^37.2.0`.
 
 ## [3.3.6] - 2026-12-16
 
@@ -202,7 +214,7 @@ Full set of changes: [`3.1.1...3.2.0`][3.2.0]
 ## 1.0.0 - 2018-05-16
 - First release.
 
-[unreleased]: https://github.com/pronamic/wp-pronamic-pay-ninjaforms/compare/3.1.1...HEAD
+[unreleased]: https://github.com/pronamic/wp-pronamic-pay-ninjaforms/compare/v3.3.6...HEAD
 [3.1.1]: https://github.com/pronamic/wp-pronamic-pay-ninjaforms/compare/3.1.0...3.1.1
 [3.1.0]: https://github.com/pronamic/wp-pronamic-pay-ninjaforms/compare/3.0.1...3.1.0
 [3.0.1]: https://github.com/pronamic/wp-pronamic-pay-ninjaforms/compare/3.0.0...3.0.1

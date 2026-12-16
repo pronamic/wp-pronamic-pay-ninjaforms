@@ -93,7 +93,7 @@ class NinjaFormsHelper {
 	 * Get config ID from action settings or use default config.
 	 *
 	 * @param array|null $action_settings Action settings.
-	 * @return string
+	 * @return int
 	 */
 	public static function get_config_id_from_action_settings( $action_settings ) {
 		$config_id = null;
@@ -106,7 +106,7 @@ class NinjaFormsHelper {
 			$config_id = \get_option( 'pronamic_pay_config_id' );
 		}
 
-		return $config_id;
+		return (int) $config_id;
 	}
 
 	/**
@@ -122,7 +122,7 @@ class NinjaFormsHelper {
 	/**
 	 * Get currency from form.
 	 *
-	 * @param int $form_id Form ID.
+	 * @param int|string $form_id Form ID.
 	 * @return string
 	 */
 	public static function get_currency_from_form_id( $form_id ) {
@@ -130,13 +130,17 @@ class NinjaFormsHelper {
 
 		$currency = $form->get_setting( 'currency' );
 
-		if ( ! empty( $currency ) ) {
+		if ( \is_string( $currency ) && '' !== $currency ) {
 			// Return currency from form settings.
 			return $currency;
 		}
 
-		// Return currency from Ninja Forms settings.
-		return \Ninja_Forms()->get_setting( 'currency' );
+		// Return currency from Ninja Forms settings, which defaults to `USD`.
+		$settings = \Ninja_Forms()->get_settings();
+
+		$currency = $settings['currency'] ?? '';
+
+		return ( \is_string( $currency ) && '' !== $currency ) ? $currency : 'USD';
 	}
 
 	/**
@@ -220,7 +224,7 @@ class NinjaFormsHelper {
 		$wp_session_cookie = 'nf_wp_session';
 
 		if ( defined( '\WP_SESSION_COOKIE' ) ) {
-			$wp_session_cookie = \WP_SESSION_COOKIE;
+			$wp_session_cookie = \constant( 'WP_SESSION_COOKIE' );
 		}
 
 		// Get cookie from headers.

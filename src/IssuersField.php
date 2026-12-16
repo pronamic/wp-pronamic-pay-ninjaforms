@@ -61,9 +61,9 @@ class IssuersField extends NF_Abstracts_List {
 	/**
 	 * Template.
 	 *
-	 * @var string
+	 * @var array<string>
 	 */
-	protected $_templates = 'listselect';
+	protected $_templates = [ 'listselect' ];
 
 	/**
 	 * Old classname for earlier versions.
@@ -97,7 +97,7 @@ class IssuersField extends NF_Abstracts_List {
 		$this->_settings['options']['value'] = [];
 
 		// Actions.
-		\add_action( 'ninja_forms_render_options_' . $this->_type, [ $this, 'render_options' ], 10, 0 );
+		\add_filter( 'ninja_forms_render_options_' . $this->_type, [ $this, 'render_options' ], 10, 0 );
 		\add_action( 'nf_get_form_id', [ $this, 'set_form_id' ] );
 	}
 
@@ -147,7 +147,7 @@ class IssuersField extends NF_Abstracts_List {
 
 		$issuer_field = $gateway->first_payment_method_field( PaymentMethods::IDEAL, IDealIssuerSelectField::class );
 
-		if ( null === $issuer_field ) {
+		if ( ! $issuer_field instanceof IDealIssuerSelectField ) {
 			return [];
 		}
 

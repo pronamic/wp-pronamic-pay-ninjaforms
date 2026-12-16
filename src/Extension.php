@@ -181,7 +181,7 @@ class Extension extends AbstractPluginIntegration {
 		$wp_session_cookie = 'nf_wp_session';
 
 		if ( defined( '\WP_SESSION_COOKIE' ) ) {
-			$wp_session_cookie = \WP_SESSION_COOKIE;
+			$wp_session_cookie = \constant( 'WP_SESSION_COOKIE' );
 		}
 
 		$session_cookie_temp = null;

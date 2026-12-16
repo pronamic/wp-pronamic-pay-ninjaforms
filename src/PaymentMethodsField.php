@@ -62,9 +62,9 @@ class PaymentMethodsField extends NF_Abstracts_List {
 	/**
 	 * Template.
 	 *
-	 * @var string
+	 * @var array<string>
 	 */
-	protected $_templates = 'listselect';
+	protected $_templates = [ 'listselect' ];
 
 	/**
 	 * Old classname for earlier versions.

@@ -151,12 +151,19 @@ class PaymentMethodsField extends NF_Abstracts_List {
 	private function get_pronamic_gateway_payment_methods() {
 		$form_id = \filter_input( \INPUT_GET, 'form_id', \FILTER_SANITIZE_NUMBER_INT );
 
-		$action_settings = NinjaFormsHelper::get_collect_payment_action_settings( $form_id );
+		$action_settings = null;
 
-		if ( null === $action_settings ) {
-			return [];
+		if ( ! empty( $form_id ) ) {
+			$action_settings = NinjaFormsHelper::get_collect_payment_action_settings( $form_id );
 		}
 
+		/**
+		 * Without a "Collect Payment" action (yet), fall back to the default
+		 * gateway configuration, so that a newly added payment methods field
+		 * is filled with the active payment methods of that configuration.
+		 *
+		 * @link https://github.com/pronamic/pronamic-pay-with-mollie-for-ninja-forms/issues/3
+		 */
 		$config_id = NinjaFormsHelper::get_config_id_from_action_settings( $action_settings );
 
 		$gateway = Plugin::get_gateway( $config_id );

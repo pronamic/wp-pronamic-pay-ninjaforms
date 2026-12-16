@@ -5,8 +5,8 @@
  * Description: Extend the Pronamic Pay plugin with Ninja Forms support to receive payments through a variety of payment providers.
  *
  * Version: 3.3.6
- * Requires at least: 4.7
- * Requires PHP: 7.4
+ * Requires at least: 6.8
+ * Requires PHP: 8.3
  *
  * Author: Pronamic
  * Author URI: https://www.pronamic.eu/

@@ -5,7 +5,10 @@ All notable changes to this project will be documented in this file.
 This projects adheres to [Semantic Versioning](http://semver.org/) and [Keep a CHANGELOG](http://keepachangelog.com/).
 
 ## [Unreleased][unreleased]
--
+
+### Fixed
+
+- The "Payment Methods" field now falls back to the payment methods of the default gateway configuration if the form has no "Collect Payment" action (yet), instead of having no options ([pronamic/pronamic-pay-with-mollie-for-ninja-forms#3](https://github.com/pronamic/pronamic-pay-with-mollie-for-ninja-forms/issues/3)).
 
 ## [3.3.5] - 2026-07-31
 

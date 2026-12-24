@@ -47,11 +47,35 @@ final class PaymentGateway extends NF_Abstracts_PaymentGateway {
 
 	/**
 	 * Constructor for the payment gateway.
+	 *
+	 * Ninja Forms constructs payment gateways on `plugins_loaded`, the translated
+	 * name and settings are therefore only created when they are requested.
+	 *
+	 * @link https://github.com/pronamic/wp-pay-core/issues/201
 	 */
 	public function __construct() {
-		$this->_name = __( 'Pronamic Pay', 'pronamic_ideal' );
+	}
 
-		$this->_settings = $this->action_settings();
+	/**
+	 * Get name.
+	 *
+	 * @return string
+	 */
+	public function get_name() {
+		return __( 'Pronamic Pay', 'pronamic_ideal' );
+	}
+
+	/**
+	 * Get settings.
+	 *
+	 * @return array
+	 */
+	public function get_settings() {
+		if ( [] === $this->_settings ) {
+			$this->_settings = $this->action_settings();
+		}
+
+		return $this->_settings;
 	}
 
 	/**

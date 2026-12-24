@@ -6,9 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [3.4.1] - 2026-12-24
+
 ### Fixed
 
 - Fixed translations being loaded before `init` by the payment gateway name and settings ([pronamic/wp-pay-core#201](https://github.com/pronamic/wp-pay-core/issues/201)).
+
+Full set of changes: [`3.4.0...3.4.1`][3.4.1]
+
+[3.4.1]: https://github.com/pronamic/wp-pronamic-pay-ninjaforms/compare/v3.4.0...v3.4.1
 
 ## [3.4.0] - 2026-12-16
 
@@ -224,7 +230,7 @@ Full set of changes: [`3.1.1...3.2.0`][3.2.0]
 ## 1.0.0 - 2018-05-16
 - First release.
 
-[unreleased]: https://github.com/pronamic/wp-pronamic-pay-ninjaforms/compare/v3.4.0...HEAD
+[unreleased]: https://github.com/pronamic/wp-pronamic-pay-ninjaforms/compare/v3.4.1...HEAD
 [3.1.1]: https://github.com/pronamic/wp-pronamic-pay-ninjaforms/compare/3.1.0...3.1.1
 [3.1.0]: https://github.com/pronamic/wp-pronamic-pay-ninjaforms/compare/3.0.1...3.1.0
 [3.0.1]: https://github.com/pronamic/wp-pronamic-pay-ninjaforms/compare/3.0.0...3.0.1
